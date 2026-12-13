@@ -1,0 +1,17 @@
+# Solana Trading Research
+
+> Paper-only SOL spot (long/flat) backtest engine and strategy-idea
+> registries, by Suraj Singh. Companion to solana-trading-god (desk, model
+> factory, Rust ports). No live trading, no wallet, no datasets, no claimed
+> profitable strategy.
+
+- [README.md](README.md): status, method rules, quickstart
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how bars, ideas, engine, and costs fit together
+- [backtest/engine.js](backtest/engine.js): deterministic long/flat backtest with costs on position changes
+- [backtest/costs.js](backtest/costs.js): measured round-trip cost scenarios; conservative gates
+- [backtest/indicators.js](backtest/indicators.js): past-only indicators
+- [backtest/binance.js](backtest/binance.js): keyless public kline fetch + local cache
+- [backtest/data.js](backtest/data.js): keyless daily-close fetch + local cache
+- [ideas/index.js](ideas/index.js): first registry; edge + counterparty required at load
+- [ideas_v2/index.js](ideas_v2/index.js): second registry plus pre-factory rejected ideas with reasons
+- [test/smoke.test.js](test/smoke.test.js): offline smoke test on synthetic bars

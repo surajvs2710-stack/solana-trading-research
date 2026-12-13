@@ -1,0 +1,16 @@
+'use strict';
+const assert = require('assert');
+const { ideas } = require('../ideas');
+const { candidates, REJECTED_PRE_FACTORY } = require('../ideas_v2');
+const { runBacktest } = require('../backtest/engine');
+const { costPerSideV2 } = require('../backtest/costs');
+assert.strictEqual(ideas.length, 14);
+assert.strictEqual(candidates.length, 16);
+assert.ok(REJECTED_PRE_FACTORY.length > 0);
+const bars = Array.from({ length: 60 }, (_, i) => ({ t: i, close: 100 + i }));
+const flat = runBacktest(bars, bars.map(() => 0), { costScenario: 'conservative' });
+assert.strictEqual(flat.totalReturn, 0);
+const long = runBacktest(bars, bars.map(() => 1), { costScenario: 'conservative' });
+assert.ok(long.totalReturn > 0 && long.totalReturn < 0.59);
+assert.strictEqual(costPerSideV2('conservative').roundTripPct, 0.53);
+console.log('smoke ok: ideas=%d candidates=%d', ideas.length, candidates.length);

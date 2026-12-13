@@ -1,0 +1,3 @@
+'use strict';
+function positions(bars,p){const pos=new Array(bars.length).fill(0);for(let t=p.lookback;t<bars.length;t++){const roc=bars[t].close/bars[t-p.lookback].close-1;pos[t]=roc>0?1:0;}return pos;}
+module.exports={id:'c1_roc_momentum',name:'C1 ROC momentum (daily)',timeframe:'1d',family:'trend',edge:'Long-horizon time-series momentum: SOL trends persist for months, so being long only when trailing ROC>0 rides regimes and sits out downtrends.',counterparty:'Mean-reversion dip buyers and holders who ride full drawdowns.',paramValues:{lookback:[30,60,90]},grid(){return this.paramValues.lookback.map(lookback=>({lookback}));},positions,embargoBars:0};
